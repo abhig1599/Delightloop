@@ -28,11 +28,10 @@ const HeroSection = () => {
     <section className="relative w-full min-h-screen overflow-hidden">
       {/* Background Image */}
       <div 
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 sm:bg-center"
         style={{
           backgroundImage: "url('/Bg.png')",
           backgroundSize: 'cover',
-          backgroundPosition: 'center',
           backgroundAttachment: 'fixed'
         }}
       ></div>
@@ -52,11 +51,11 @@ const HeroSection = () => {
       <Navbar />
 
       {/* Main Content Container */}
-      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-4 sm:px-4 py-8 sm:py-12 md:py-20 pt-20 sm:pt-24 md:pt-32">
-        <div className="w-full max-w-2xl space-y-6 sm:space-y-8 md:space-y-2">
+      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-4 sm:px-4 py-8 sm:py-12 md:py-12 pt-20 sm:pt-24 md:pt-34">
+        <div className="w-full max-w-2xl space-y-8 sm:space-y-8 md:space-y-8">
           {/* Header Content */}
-          <div className="text-center space-y-2 sm:space-y-4 md:space-y-6 animate-fadeInDown ">
-            <h1 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold text-white leading-tight">
+          <div className="text-center space-y-2 sm:space-y-4 md:space-y-4 animate-fadeInDown ">
+            <h1 className="text-2xl sm:text-3xl md:text-8xl lg:text-5xl font-bold text-white leading-tight">
               Hello Shashwat!
             </h1>
             <p className="text-xs sm:text-sm md:text-[16px] text-white/90 leading-relaxed max-w-2xl mx-auto px-2">
@@ -65,8 +64,8 @@ const HeroSection = () => {
           </div>
 
           {/* Video Section */}
-          <div className="w-full max-w-3xl mx-auto animate-fadeInUp" style={{ animationDelay: '0.2s', animationFillMode: 'both' }}>
-            <div className="relative bg-black/40 border-4 sm:border-6 md:border-8 border-white rounded-2xl sm:rounded-3xl overflow-hidden aspect-video hover:border-white/60 hover:shadow-2xl transition-all duration-300 hover:scale-105 group cursor-pointer">
+          <div className="w-full max-w-4xl mx-auto animate-fadeInUp md:mt-2" style={{ animationDelay: '0.2s', animationFillMode: 'both' }}>
+            <div className="relative bg-black/40 border-4 sm:border-6 md:border-12 border-white rounded-2xl sm:rounded-3xl overflow-hidden aspect-video hover:border-white/60 hover:shadow-2xl transition-all duration-300 hover:scale-105 group cursor-pointer">
               {/* YouTube Embedded Video */}
               <iframe 
                 width="100%" 
