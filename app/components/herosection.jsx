@@ -5,19 +5,21 @@ import Link from 'next/link';
 import Navbar from './navbar';
 
 const HeroSection = () => {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [progress, setProgress] = useState(20);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [messageTab, setMessageTab] = useState('text'); // 'text', 'audio', 'video'
   const [message, setMessage] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
 
   const handleMessageSubmit = () => {
-    if (message.trim()) {
+    if (message.trim() || messageTab !== 'text') {
       setIsSubmitted(true);
       setTimeout(() => {
         setIsModalOpen(false);
         setMessage('');
         setIsSubmitted(false);
+        setMessageTab('text');
+        setIsRecording(false);
       }, 2000);
     }
   };
@@ -65,70 +67,18 @@ const HeroSection = () => {
           {/* Video Section */}
           <div className="w-full max-w-3xl mx-auto animate-fadeInUp" style={{ animationDelay: '0.2s', animationFillMode: 'both' }}>
             <div className="relative bg-black/40 border-4 sm:border-6 md:border-8 border-white rounded-2xl sm:rounded-3xl overflow-hidden aspect-video hover:border-white/60 hover:shadow-2xl transition-all duration-300 hover:scale-105 group cursor-pointer">
-              {/* Video Player */}
-              <div className="w-full h-full bg-linear-to-br from-purple-900 to-purple-800 flex items-center justify-center">
-                {/* Placeholder for video - replace with actual video */}
-                <div className="text-white text-center">
-                  <p className="text-sm sm:text-lg">Video Player</p>
-                </div>
-              </div>
-
-              {/* Play Button */}
-              <button 
-                className="absolute inset-0 flex items-center justify-center z-20 group"
-                onClick={() => setIsPlaying(!isPlaying)}
-                aria-label="Play video"
-              >
-                <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-white/25 border-2 sm:border-3 border-white rounded-full flex items-center justify-center backdrop-blur-md hover:bg-white/40 hover:scale-110 active:scale-95 transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-white/50">
-                  <svg 
-                    className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-white ml-1" 
-                    fill="currentColor" 
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-              </button>
-
-              {/* Video Controls */}
-              <div className="absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/80 to-transparent px-2 sm:px-4 py-2 sm:py-3 z-10">
-                <div className="flex items-center gap-1 sm:gap-2 md:gap-3">
-                  {/* Play Button */}
-                  <button className="text-white hover:scale-125 active:scale-95 transition-transform duration-200 shrink-0">
-                    <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </button>
-
-                  {/* Progress Bar */}
-                  <div 
-                    className="flex-1 h-1 bg-white/20 rounded-full cursor-pointer hover:h-1.5 transition-all"
-                    onClick={(e) => {
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      setProgress((e.clientX - rect.left) / rect.width * 100);
-                    }}
-                  >
-                    <div 
-                      className="h-full bg-white rounded-full transition-all"
-                      style={{ width: `${progress}%` }}
-                    ></div>
-                  </div>
-
-                  {/* Volume Button */}
-                  <button className="text-white hover:scale-125 active:scale-95 transition-transform duration-200 shrink-0">
-                    <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.26 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
-                    </svg>
-                  </button>
-
-                  {/* Settings Button */}
-                  <button className="text-white hover:scale-125 active:scale-95 transition-transform duration-200 shrink-0">
-                    <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.64l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.64l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.5 -0.12,-0.64L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
+              {/* YouTube Embedded Video */}
+              <iframe 
+                width="100%" 
+                height="100%" 
+                src="https://www.youtube.com/embed/NaNcYU4wl9s?si=j07L-aqPejRWxwh-&autoplay=0" 
+                title="YouTube video player" 
+                frameBorder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerPolicy="strict-origin-when-cross-origin" 
+                allowFullScreen
+                className="absolute inset-0"
+              ></iframe>
             </div>
           </div>
 
@@ -152,63 +102,166 @@ const HeroSection = () => {
             {/* Full Width Button */}
             <button 
               onClick={() => setIsModalOpen(true)}
-              className="w-full h-12 sm:h-14 py-2 sm:py-3 px-4 sm:px-6 bg-transparent text-[#332060] rounded-lg text-sm sm:text-base md:text-lg border-2 border-[#6941C6] hover:bg-white/10 hover:-translate-y-1 hover:shadow-2xl active:-translate-y-0.5 transition-all duration-300 transform">
+              className="w-full h-12 sm:h-14 py-2 sm:py-3 px-4 sm:px-6 bg-white text-[#332060] rounded-lg text-sm sm:text-base md:text-lg border-2 border-[#6941C6] hover:bg-white/10 hover:-translate-y-1 hover:shadow-2xl active:-translate-y-0.5 transition-all duration-300 transform">
               Leave Your Message To Host
             </button>
           </div>
         </div>
       </div>
-
       {/* Message Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 backdrop-blur-sm animate-fadeInUp">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden animate-fadeInUp">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto animate-fadeInUp">
             {!isSubmitted ? (
               <>
                 {/* Modal Header */}
-                <div className="bg-linear-to-r from-purple-600 to-purple-800 p-6 text-white">
-                  <h2 className="text-2xl font-bold">Share Your Message</h2>
-                  <p className="text-purple-100 text-sm mt-1">We'd love to hear from you!</p>
+                <div className="flex items-center justify-between p-4 md:p-6 border-b border-gray-200">
+                  <h2 className="text-xl md:text-2xl font-bold text-gray-900">Leave your message to Host</h2>
+                  <button
+                    onClick={() => setIsModalOpen(false)}
+                    className="text-gray-500 hover:text-gray-700 text-2xl"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                {/* Tab Buttons */}
+                <div className="flex gap-2 md:gap-4 p-4 md:p-6 border-b border-gray-200 bg-gray-50">
+                  <button
+                    onClick={() => setMessageTab('text')}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${
+                      messageTab === 'text'
+                        ? 'bg-white text-gray-900 border-2 border-gray-300'
+                        : 'bg-transparent text-gray-600 hover:text-gray-900'
+                    }`}
+                  >
+                    <span>💬</span>
+                    <span className="hidden sm:inline">Text</span>
+                  </button>
+                  <button
+                    onClick={() => setMessageTab('audio')}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${
+                      messageTab === 'audio'
+                        ? 'bg-white text-gray-900 border-2 border-gray-300'
+                        : 'bg-transparent text-gray-600 hover:text-gray-900'
+                    }`}
+                  >
+                    <span>🎤</span>
+                    <span className="hidden sm:inline">Audio</span>
+                  </button>
+                  <button
+                    onClick={() => setMessageTab('video')}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${
+                      messageTab === 'video'
+                        ? 'bg-white text-gray-900 border-2 border-gray-300'
+                        : 'bg-transparent text-gray-600 hover:text-gray-900'
+                    }`}
+                  >
+                    <span>📹</span>
+                    <span className="hidden sm:inline">Video</span>
+                  </button>
                 </div>
 
                 {/* Modal Body */}
-                <div className="p-6 space-y-4">
-                  <div>
-                    <label className="block text-gray-700 font-semibold mb-2">Your Message</label>
-                    <textarea
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Write your message here..."
-                      className="w-full h-32 p-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none resize-none text-gray-700"
-                    />
-                  </div>
+                <div className="p-4 md:p-6">
+                  {/* Text Tab */}
+                  {messageTab === 'text' && (
+                    <div className="space-y-4 animate-fadeInUp">
+                      <div>
+                        <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2">Write Your Text Message</h3>
+                        <p className="text-gray-600 text-sm md:text-base mb-4">Type your message below to send to the host</p>
+                        <textarea
+                          value={message}
+                          onChange={(e) => {
+                            if (e.target.value.length <= 1000) {
+                              setMessage(e.target.value);
+                            }
+                          }}
+                          placeholder="Type your message here..."
+                          className="w-full h-40 md:h-48 p-3 md:p-4 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none resize-none text-gray-700 text-sm md:text-base"
+                        />
+                        <div className="flex justify-between items-center mt-2 text-xs md:text-sm text-gray-600 bg-gray-50 p-2 md:p-3 rounded-lg">
+                          <span>Maximum 1000 characters</span>
+                          <span>{message.length}/1000</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Audio Tab */}
+                  {messageTab === 'audio' && (
+                    <div className="space-y-6 animate-fadeInUp">
+                      <div className="text-center">
+                        <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2">Record Your Audio Message</h3>
+                        <p className="text-gray-600 text-sm md:text-base mb-8">Click the button below to start recording</p>
+                      </div>
+                      <div className="flex flex-col items-center justify-center py-8 md:py-12 bg-purple-50 rounded-xl">
+                        <div className="w-20 h-20 md:w-24 md:h-24 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                          <span className="text-4xl md:text-5xl">🎤</span>
+                        </div>
+                        <p className="text-lg md:text-xl font-bold text-gray-900 mb-2">Ready to record</p>
+                        <p className="text-sm md:text-base text-gray-600">Click the button below to start recording</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Video Tab */}
+                  {messageTab === 'video' && (
+                    <div className="space-y-6 animate-fadeInUp">
+                      <div className="text-center">
+                        <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2">Record Your Video Message</h3>
+                        <p className="text-gray-600 text-sm md:text-base mb-8">Click the button below to start recording</p>
+                      </div>
+                      <div className="flex flex-col items-center justify-center py-8 md:py-12 bg-purple-50 rounded-xl">
+                        <div className="w-20 h-20 md:w-24 md:h-24 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                          <span className="text-4xl md:text-5xl">📹</span>
+                        </div>
+                        <p className="text-lg md:text-xl font-bold text-gray-900 mb-2">Ready to record</p>
+                        <p className="text-sm md:text-base text-gray-600">Click the button below to start recording</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Modal Footer */}
-                <div className="bg-gray-50 px-6 py-4 flex gap-3">
-                  <button
-                    onClick={() => setIsModalOpen(false)}
-                    className="flex-1 py-2 px-4 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg transition-all duration-300"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    onClick={handleMessageSubmit}
-                    disabled={!message.trim()}
-                    className="flex-1 py-2 px-4 bg-[#6941C6] hover:bg-[#5a35a0] disabled:bg-gray-400 text-white font-semibold rounded-lg transition-all duration-300"
-                  >
-                    Send Message
-                  </button>
+                <div className="bg-gray-50 px-4 md:px-6 py-4 md:py-6 flex flex-col sm:flex-row gap-3">
+                  {messageTab === 'text' && (
+                    <>
+                      <button
+                        onClick={() => setIsModalOpen(false)}
+                        className="order-2 sm:order-1 flex-1 py-2 md:py-3 px-4 bg-transparent border-2 border-purple-600 text-purple-600 hover:bg-purple-50 font-semibold rounded-full transition-all duration-300 text-sm md:text-base"
+                      >
+                        ↶ Edit Message
+                      </button>
+                      <button
+                        onClick={handleMessageSubmit}
+                        disabled={!message.trim()}
+                        className="order-1 sm:order-2 flex-1 py-2 md:py-3 px-4 bg-[#6941C6] hover:bg-[#5a35a0] disabled:bg-gray-400 text-white font-semibold rounded-full transition-all duration-300 flex items-center justify-center gap-2 text-sm md:text-base"
+                      >
+                        <span>✈️</span>
+                        <span>Submit Message</span>
+                      </button>
+                    </>
+                  )}
+                  {(messageTab === 'audio' || messageTab === 'video') && (
+                    <button
+                      onClick={handleMessageSubmit}
+                      className="w-full py-2 md:py-3 px-4 bg-[#6941C6] hover:bg-[#5a35a0] text-white font-semibold rounded-full transition-all duration-300 flex items-center justify-center gap-2 text-sm md:text-base"
+                    >
+                      <span>{messageTab === 'audio' ? '🎤' : '📹'}</span>
+                      <span>Start Recording</span>
+                    </button>
+                  )}
                 </div>
               </>
             ) : (
               <>
                 {/* Success Message */}
-                <div className="p-12 text-center space-y-4 animate-fadeInUp">
-                  <div className="text-6xl mb-4">✨</div>
-                  <h3 className="text-2xl font-bold text-gray-900">Thank You!</h3>
-                  <p className="text-gray-600 text-lg">Thanks for your contribution!</p>
-                  <p className="text-sm text-gray-500">We appreciate your feedback and will get back to you soon.</p>
+                <div className="p-8 md:p-16 text-center space-y-4 animate-fadeInUp">
+                  <div className="text-6xl md:text-8xl mb-4">✨</div>
+                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900">Thank You!</h3>
+                  <p className="text-gray-600 text-lg md:text-xl">Thanks for your contribution!</p>
+                  <p className="text-sm md:text-base text-gray-500">We appreciate your feedback and will get back to you soon.</p>
                 </div>
               </>
             )}

@@ -8,7 +8,7 @@ const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-20 border-b border-white/30">
+    <nav className="fixed top-0 left-0 right-0 z-20 border-b border-white/30 backdrop-blur-sm shadow-md">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between">
         {/* Logo */}
         <Link href="/">
